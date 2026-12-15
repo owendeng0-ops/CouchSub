@@ -1,0 +1,18 @@
+﻿TV Captions   1.0
+A small native Android TV application. Package org.localline.tvhud.
+No WebView, no AndroidX, no network listener, no notification listener or boot receiver.
+The application only requests INTERNET and SYSTEM_ALERT_WINDOW.
+The 90-second test stays on-device. The live reader uses HTTP on the entered private IPv4 host.
+The target device is Android 6 on a TV. HDMI layer ordering is vendor-specific.
+
+Rebuilding from these sources
+Use an Android application module with namespace org.localline.tvhud, compileSdk 34,
+minSdk 23 and targetSdk 25, and a JDK compatible with your Android Gradle plugin.
+Copy AndroidManifest.xml, res and src/org into the module under src/main/AndroidManifest.xml,
+src/main/res and src/main/java/org respectively. Build an APK signed by your own developer key.
+The distributed APK uses a local test key. It cannot be updated with an APK signed by a different key.
+Verify the app with apksigner verify --verbose. The signing key is not distributed.
+
+The read-only bridge in bridge.py accepts /api/state and / on the selected LAN address.
+The live upstream project is downloaded separately on the Windows machine.
+Only currently displayed police captions, pause state and basic status are forwarded to the TV.

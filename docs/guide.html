@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PS5 警频字幕 · 电视与 Windows 安装指引</title>
+<style>
+*{box-sizing:border-box}body{background:#f2f5f6;color:#142537;margin:0;font:16px/1.7 "Microsoft YaHei",system-ui,sans-serif}main{max-width:870px;margin:0 auto;padding:30px 20px 55px}
+header{background:#0c2032;color:white;border-radius:18px;padding:32px}header p{color:#d2e2ee;margin:0}small{color:#76e9d5;font-weight:bold;letter-spacing:.12em}h1{font-size:clamp(26px,5vw,37px);line-height:1.25;letter-spacing:.02em;margin:14px 0}h2{font-size:22px;margin:0 0 14px;line-height:1.4}h2 span{color:#087c70;padding-right:13px;font-size:18px;font-variant-numeric:tabular-nums}h3{font-size:17px;margin:20px 0 4px}section{background:white;margin-top:16px;padding:25px 30px;border-radius:14px;border:1px solid #e0e7eb}p{margin:8px 0}li{margin:.48em 0}ol{padding-left:1.45em}aside{margin-top:16px;background:#eef8f6;padding:12px 17px;border-left:4px solid #139686;border-radius:4px}a{color:#006e6d;text-underline-offset:4px;font-weight:600}code{color:#0d4955;background:#ecf1f4;overflow-wrap:anywhere;padding:.15em .28em;border-radius:4px;font-size:.94em}strong{color:#123e54}footer{font-size:14px;color:#41556a;padding:18px 5px;overflow-wrap:anywhere}details{border-top:1px solid #dce5e8;padding:12px 0}summary{color:#054856;font-weight:600;cursor:pointer}details:last-child{padding-bottom:0}nav{display:flex;gap:22px;flex-wrap:wrap;padding:15px 5px 0;font-size:15px}
+@media(max-width:540px){main{padding:12px}section,header{padding:20px 16px}nav{gap:12px}body{font-size:15px}}@media print{header{background:white;color:#111}header p,small{color:#345}section{break-inside:avoid}nav{display:none}}
+</style>
+<main>
+<header><small>PS5　 /　 VIDAA　 /　 WINDOWS x64</small><h1>警频字幕 · 先看电视能不能叠字</h1><p>PS5 继续直连电视。电脑接收串流声音，匹配已收录的游戏台词，再把警用电台字幕发到电视左上角。无需采集卡。</p></header>
+<nav><a href="#tv">电视测试</a><a href="#lan">联网测试</a><a href="#live">真实游戏</a><a href="#help">故障排查</a></nav>
+<section id="tv"><h2><span>01</span>用 90 秒确认 HDMI 能显示字幕</h2>
+<p>把整个 ZIP 解压到 Windows 的短路径，例如 <code>C:\TVSub</code>。先不用装电脑端，也不用下载字幕库。</p>
+<ol><li>把 <code>TV-Captions.apk</code> 拷到 U 盘根目录。电视若支持本地应用安装，用「我的应用 → 媒体中心 → U 盘」或文件管理器打开。不要把安装包装在机顶盒上。</li>
+<li>打开「警频字幕」。顶部会显示系统版本。选择「授权悬浮窗」，允许该应用显示在其他应用上层，按返回键回到应用。</li>
+<li>点「测试 90 秒」，立刻用电视遥控器切到 PS5 所在的 HDMI，保持平时使用的游戏模式。观察左上角倒计时是否持续变化至少 20 秒。90 秒后自动清除。</li></ol>
+<aside><strong>看到 PS5 游戏画面上方持续走动的倒计时，才继续。</strong> 如果只在电视主页显示，先停止下载。切到 HDMI 后消失或冻结，可能是该电视的显示通路或后台策略限制。采集卡本身不能让电视获得悬浮窗能力。</aside>
+</section>
+<section id="lan"><h2><span>02</span>用电脑时间测试字幕传输</h2>
+<p>Windows 与电视连同一个家庭局域网，避开访客 Wi-Fi。这个测试不需要 PS5 或字幕库。</p>
+<ol><li>双击 <code>01-Test.cmd</code>。有 Python 3.9 及以上和 py 启动器即可直接测试。缺环境时，按下方说明安装 uv，再重新打开脚本。</li>
+<li>若 Windows 询问防火墙权限，仅在可信的家庭专用网络允许。多张网卡时，选与电视同一路由器的电脑地址。</li>
+<li>把窗口给出的<strong>电脑 IPv4</strong> 填入电视应用。默认端口 18765 不用填。选「显示实时字幕」，切回 HDMI。看到每秒变化的「模拟字幕」就通过了。</li>
+<li>在电脑测试窗口按 Ctrl+C 结束，关闭该窗口。在电视应用点「停止显示」，进入下个阶段后再启动。</li></ol>
+<h3>安装 uv</h3><p>Windows 终端执行 <code>winget install --id=astral-sh.uv -e</code>。安装完重新打开脚本。也可参考 <a href="https://docs.astral.sh/uv/getting-started/installation/">uv 官方安装说明</a>。首次由 uv 启动时可能下载 Python 3.12。</p>
+</section>
+<section id="live"><h2><span>03</span>让 Windows 听到游戏声音</h2>
+<p>PS5 的 HDMI 线和手柄都保留在主机上。本方案会让电脑同时接收一份远程游玩音视频流，只用其中的声音做识别。不要同时运行平板 PeaSyo。</p>
+<ol><li>按 <a href="https://www.playstation.com/zh-hans-cn/support/games/playstation-remote-play-on-pc-and-mac/">索尼 Windows 远程游玩指引</a> 安装 PS Remote Play。在 PS5 的「设定 → 系统 → 远程游玩」开启功能。</li>
+<li>为减少手柄与串流争用，优先尝试双账号方式。在这台 PS5 上添加自己的第二个 PSN 用户 B，为 B 开启远程游玩。电脑用 B 连接主机。连接成功后，按手柄 PS 键在主机选回平时游玩的主账号 A，用 A 打开游戏。在电视上操作，确认电脑仍能听到游戏声。双账号是社区做法，需实机验证。<a href="https://github.com/Likely7/Veyra-NRVideo/wiki/Guide-05-Console-and-Streaming">参考说明</a></li>
+<li>在游戏「设置 → 音频」里，先关闭手柄警用电台（Controller Cop Scanner），再关手柄扬声器（Controller Speaker）。如果第二项已关，第一项可能已隐藏。核实电脑能听到警频。</li>
+<li>防止双重回声，可让电脑把声音播到一副不佩戴的有线耳机。保留电脑应用音量。识别设备也要选择这副耳机对应的系统回环。</li></ol>
+<aside>确保电视仍能显示 PS5 原生画面，主账号可操作，电脑能听见游戏。若手柄或声音异常，先解决这一步。单账号也可试手柄用 USB 连电脑，经远程游玩控制，操作延迟可能增加。</aside>
+</section>
+<section><h2><span>04</span>准备警频库并启动识别</h2>
+<ol><li>从 <a href="https://github.com/Likely7/Veyra-NRVideo/releases/tag/v2.2.5">Veyra 2.2.5 发布页</a>按显卡选择 <strong>Full 4-Ch RadioSub</strong>，下载同一版本的 <code>.zip.001</code> 和 <code>.zip.002</code>。标准包不含警频库。建议至少留出 15 GB 空间。</li>
+<li>核对发布页 SHA256SUMS.txt 后，把两个分卷放一起，用 7-Zip 打开第一卷解压。首次启动解压出的 Veyra.exe，让它完成资源展开后关闭。保留整个 <code>GameSub</code> 文件夹，里面应有 runtime、resources.json 及警频数据。不要用来源不明的启动器。</li>
+<li>确保 uv 已安装。双击 <code>02-Live.cmd</code>。按提示将 <code>GameSub</code> 文件夹从资源管理器拖进黑色窗口后回车，也可以先把文件夹放在脚本旁。第一次会下载指定提交的 <a href="https://github.com/hu19940121/gta6Localization/tree/57641bf1678b1f4aa761f651a947b058a350aa32">gta6Localization</a> 及锁定的运行依赖。后续沿用本地文件。</li>
+<li>电脑浏览器会打开控制页。检查四库是否就绪，选择正在播放 Remote Play 的 <strong>系统回环</strong>，确认音量条跳动。设置简体中文，开启「警用电台」和「警频快速扫描」。先保留默认时间偏移。</li>
+<li>在电视「警频字幕」填电脑 IP，选「显示实时字幕」，切回 HDMI。连接提示几秒后会消失，有对应警频时才显示。电脑网页里的电视遥控按钮对应原版应用，这个兼容版请用电视遥控器启动。</li></ol>
+<aside><strong>使用结束</strong>　电视打开应用选「停止显示」。电脑按 Ctrl+C 关闭服务，断开远程游玩，注意不要勾选让主机进入待机。电视端断联约一分钟或连续运行六小时会自动结束。</aside>
+</section>
+<section id="help"><h2>遇到问题时，按现象排查</h2>
+<details open><summary>电视看不到 APK，或没有悬浮窗授权入口</summary><p>先确认电视允许本地安装 Android 应用，系统至少为 Android 6（API 23）。有些 VIDAA 固件限制安装或不提供此权限。可以从应用权限管理查找「显示在其他应用上层」。如果没有相应入口，请保留屏幕照片，先不要修改工程菜单或刷机。</p></details>
+<details><summary>主页有倒计时，进 HDMI 就没有</summary><p>确认倒计时还没结束。可暂时关闭游戏模式做一次对照，再恢复原设置。若仍消失，先用手机或平板打开电脑窗口给出的网页地址看警频，HDMI 画面保持直连。</p></details>
+<details><summary>倒计时正常，但电视收不到模拟时钟</summary><p>用同一 Wi-Fi 的手机打开脚本给出的网址。手机也打不开，检查 Windows 专用网络防火墙授权、VPN 与访客网络隔离。手机正常则复核电视填写的电脑 IP。不要对公网开放端口。</p></details>
+<details><summary>真实警频没有字幕</summary><p>先确认电脑端游戏声中确实有警频，再查电脑控制页的音量条、警频资源是否加载、警用电台开关和暂停状态。Windows 端用系统回环，音频会包含该输出设备播放的其他程序声音，建议关掉音乐和视频。只识别已收录且匹配成功的片段。网页的演示模式只改变浏览器内容，不会推送到电视。</p></details>
+<details><summary>电脑下载识别服务失败</summary><p>从 <a href="https://github.com/hu19940121/gta6Localization/archive/57641bf1678b1f4aa761f651a947b058a350aa32.zip">该固定版本 ZIP</a> 下载，保持文件内容不变，将文件命名为 <code>57641bf1678b1f4aa761f651a947b058a350aa32.zip</code> 放在 bridge.py 旁边后重试。依赖下载仍需网络。端口占用时，先退出测试窗口及之前运行的程序。</p></details>
+</section>
+<footer>本工具为非官方测试版。电视应用仅申请悬浮窗和网络权限，使用局域网明文 HTTP 读取警频文本，不要求 ADB、麦克风或 PSN 凭证。电脑本地控制页仅监听回环地址，局域网 18765 端口仅提供只读字幕页和当前字幕状态，不设密码。仅在可信家庭网络运行。Windows 原生声音采集、PS5 双账号串流与 VIDAA 的 HDMI 叠加仍需实机验证。<br><br>电视应用源码在 TV-Source 目录，Windows 端源码为 bridge.py。未附第三方游戏、音频或字幕库。可用 Windows PowerShell 的 Get-FileHash 命令核对包内 SHA256.txt。</footer>
+</main></html>

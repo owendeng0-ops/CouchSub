@@ -1,0 +1,41 @@
+# Python & virtualenvs
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+uv-cache/
+
+# Upstream engine & third-party databases (downloaded by user)
+windows/gta6Localization-*/
+windows/*.zip
+GameSub/
+*.sqlite
+*.npy
+*.bin
+
+# Runtime status, logs, local paths & diagnosis artifacts
+windows/resource-path.txt
+windows/tv-status.json
+windows/engine-status.json
+windows/stream-health.log*
+windows/check-tv.flag
+windows/*.tmp
+windows/diagnosis-*.json
+windows/history-*.json
+windows/live.before-*.py
+*.log
+
+# Android build artifacts & local signing keys
+android-tv/build/
+*.apk
+*.aab
+*.jks
+*.keystore
+local.properties
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
